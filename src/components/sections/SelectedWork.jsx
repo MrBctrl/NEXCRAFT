@@ -10,7 +10,8 @@ export default function SelectedWork() {
   const panelRef = useRef(null)
 
   useEffect(() => {
-    fetchVisibleWebProjects().then(setWebProjects)
+    // Projects without a video are unfinished, so they stay off the public page.
+    fetchVisibleWebProjects().then((projects) => setWebProjects(projects.filter((p) => p.video)))
   }, [])
 
   return (

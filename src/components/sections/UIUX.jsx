@@ -8,7 +8,8 @@ export default function UIUX() {
   const [mobileProjects, setMobileProjects] = useState([])
 
   useEffect(() => {
-    fetchVisibleUiuxProjects().then(setMobileProjects)
+    // Projects without media are unfinished, so they stay off the public page.
+    fetchVisibleUiuxProjects().then((projects) => setMobileProjects(projects.filter((p) => p.mediaUrls.length > 0)))
   }, [])
 
   return (
@@ -21,7 +22,7 @@ export default function UIUX() {
 
       <SelectedWork />
 
-      <div className="uiux-block reveal">
+      <div className="uiux-block reveal" style={mobileProjects.length ? undefined : { display: 'none' }}>
         <div className="uiux-block-label">
           <span className="uiux-block-icon">📱</span>
           Mobile UI / UX

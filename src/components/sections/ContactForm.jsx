@@ -6,6 +6,7 @@ const PROJECT_TYPES = [
   'Web Design & Development',
   'UI / UX Design',
   'Social Media Design',
+  'AI Automation',
   'Creative Design Support',
   'Something else',
 ]
