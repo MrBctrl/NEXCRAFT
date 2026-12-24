@@ -53,29 +53,29 @@ export default function ContactForm() {
       <div className="contact-form-row">
         <div className="contact-form-field">
           <label htmlFor="cf-name">Name *</label>
-          <input id="cf-name" type="text" required value={form.name} onChange={update('name')} />
+          <input id="cf-name" maxLength={200} type="text" required value={form.name} onChange={update('name')} />
         </div>
         <div className="contact-form-field">
           <label htmlFor="cf-email">Email *</label>
-          <input id="cf-email" type="email" required value={form.email} onChange={update('email')} />
+          <input id="cf-email" maxLength={320} type="email" required value={form.email} onChange={update('email')} />
         </div>
       </div>
 
       <div className="contact-form-row">
         <div className="contact-form-field">
           <label htmlFor="cf-phone">Phone</label>
-          <input id="cf-phone" type="tel" value={form.phone} onChange={update('phone')} />
+          <input id="cf-phone" maxLength={50} type="tel" value={form.phone} onChange={update('phone')} />
         </div>
         <div className="contact-form-field">
           <label htmlFor="cf-whatsapp">WhatsApp</label>
-          <input id="cf-whatsapp" type="tel" value={form.whatsapp} onChange={update('whatsapp')} />
+          <input id="cf-whatsapp" maxLength={50} type="tel" value={form.whatsapp} onChange={update('whatsapp')} />
         </div>
       </div>
 
       <div className="contact-form-row">
         <div className="contact-form-field">
           <label htmlFor="cf-company">Company</label>
-          <input id="cf-company" type="text" value={form.company} onChange={update('company')} />
+          <input id="cf-company" maxLength={200} type="text" value={form.company} onChange={update('company')} />
         </div>
         <div className="contact-form-field">
           <label htmlFor="cf-project-type">Project Type</label>
@@ -88,7 +88,7 @@ export default function ContactForm() {
 
       <div className="contact-form-field">
         <label htmlFor="cf-message">Message *</label>
-        <textarea id="cf-message" rows={5} required value={form.message} onChange={update('message')} />
+        <textarea id="cf-message" maxLength={5000} rows={5} required value={form.message} onChange={update('message')} />
       </div>
 
       {status === 'error' && (
