@@ -2,6 +2,10 @@ import ContactForm from './ContactForm.jsx'
 
 const LINKS = [
   { icon: '✉', label: 'Email', value: 'nexcraftcreativestudio@gmail.com', href: 'mailto:nexcraftcreativestudio@gmail.com' },
+  { icon: 'in', label: 'LinkedIn', value: 'Brendan Okonji Chidi', href: 'https://www.linkedin.com/in/brendan-okonji-0994313b8/' },
+  { icon: 'Be', label: 'Behance', value: '@nexcraftcreate', href: 'https://www.behance.net/nexcraftcreate' },
+  { icon: 'IG', label: 'Instagram', value: '@nexcraft.creative', href: 'https://www.instagram.com/nexcraft.creative/' },
+  { icon: 'TT', label: 'TikTok', value: '@nexcraftcreatives', href: 'https://www.tiktok.com/@nexcraftcreatives' },
   { icon: 'GH', label: 'GitHub', value: '@MrBctrl', href: 'https://github.com/MrBctrl' },
 ]
 
