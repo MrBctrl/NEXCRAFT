@@ -2,9 +2,11 @@ import ContactForm from './ContactForm.jsx'
 
 const LINKS = [
   { icon: '✉', label: 'Email', value: 'nexcraftcreativestudio@gmail.com', href: 'mailto:nexcraftcreativestudio@gmail.com' },
-  { icon: 'in', label: 'LinkedIn', value: 'Brendan Okonji Chidi', href: '#' },
-  { icon: 'Be', label: 'Behance', value: '@Brendan Okonji', href: '#' },
-  { icon: 'GH', label: 'GitHub', value: '@MrBCtrl', href: '#' },
+  { icon: 'in', label: 'LinkedIn', value: 'Brendan Okonji Chidi', href: 'https://www.linkedin.com/in/brendan-okonji-0994313b8/' },
+  { icon: 'Be', label: 'Behance', value: '@nexcraftcreate', href: 'https://www.behance.net/nexcraftcreate' },
+  { icon: 'IG', label: 'Instagram', value: '@nexcraft.creative', href: 'https://www.instagram.com/nexcraft.creative/' },
+  { icon: 'TT', label: 'TikTok', value: '@nexcraftcreatives', href: 'https://www.tiktok.com/@nexcraftcreatives' },
+  { icon: 'GH', label: 'GitHub', value: '@MrBctrl', href: 'https://github.com/MrBctrl' },
 ]
 
 export default function Contact() {
@@ -37,7 +39,12 @@ export default function Contact() {
           </div>
           <div className="contact-links-list contact-links-compact">
             {LINKS.map((l) => (
-              <a href={l.href} className="contact-link-card" key={l.label}>
+              <a
+                href={l.href}
+                className="contact-link-card"
+                key={l.label}
+                {...(l.href.startsWith('https://') && { target: '_blank', rel: 'noopener noreferrer' })}
+              >
                 <div className="contact-link-icon">{l.icon}</div>
                 <div>
                   <div className="contact-link-label">{l.label}</div>
