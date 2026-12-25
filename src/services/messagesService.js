@@ -31,4 +31,12 @@ export async function updateMessageStatus(id, status) {
   return { error: error?.message || null }
 }
 
+// Returns the ids that were really deleted: row-level security can silently
+// delete nothing without reporting an error.
+export async function deleteMessages(ids) {
+  if (!isSupabaseConfigured) return { deletedIds: [], error: 'not-configured' }
+  const { data, error } = await supabase.from('messages').delete().in('id', ids).select('id')
+  return { deletedIds: (data || []).map((row) => row.id), error: error?.message || null }
+}
+
 export const MESSAGE_STATUSES = ['NEW', 'CONTACTED', 'IN PROGRESS', 'CLOSED', 'ARCHIVED']

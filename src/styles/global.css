@@ -514,7 +514,7 @@ section > *:first-child { margin-top: 0; }
 .section-heading {
     font-family: 'Syne', sans-serif;
     font-weight: 800;
-    font-size: clamp(38px, 5.5vw, 68px);
+    font-size: min(clamp(38px, 5.5vw, 68px), 8.4vw);
     line-height: 1;
     letter-spacing: -1px;
     margin-bottom: 56px;
@@ -1989,7 +1989,15 @@ button:focus-visible,
 
 .admin-message-list, .admin-item-list { display: flex; flex-direction: column; gap: 2px; }
 .admin-message-card { background: white; border: 1px solid rgba(13,13,13,0.08); }
+.admin-bulk-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.admin-check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.admin-check input, .admin-message-check { width: 18px; height: 18px; flex: none; accent-color: var(--accent); cursor: pointer; }
+.admin-delete-btn { background: var(--accent); color: #fff; border: 0; padding: 10px 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+.admin-delete-btn:disabled { opacity: 0.4; cursor: default; }
+.admin-error { color: var(--accent); margin-bottom: 12px; }
+.admin-message-who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .admin-message-summary {
+    gap: 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
